@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Ulang Tahun</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff0f6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+      margin: auto;
+      position: relative;
+    }
+
+    /* Foto berbentuk LOVE ❤️ pakai clip-path polygon */
+    .heart-img {
+      width: 100px;
+      height: 100px;
+      background: url('ilaa.jpg') center/cover;
+      clip-path: polygon(
+        50% 15%, 61% 6%, 75% 6%, 88% 15%, 
+        95% 30%, 95% 45%, 75% 75%, 50% 95%, 
+        25% 75%, 5% 45%, 5% 30%, 12% 15%, 
+        25% 6%, 39% 6%
+      );
+      margin-right: 20px;
+      flex-shrink: 0;
+    }
+
+    .text {
+      flex: 1;
+    }
+
+    .text h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #d63384;
+    }
+
+    .text p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    /* Tombol musik 🎵 */
+    .music-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #d63384;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Responsive biar rapih di HP */
+    @media (max-width: 500px) {
+      .card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .heart-img {
+        margin: 0 auto 15px;
+      }
+      .music-btn {
+        top: auto;
+        bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Foto LOVE ❤️ -->
+    <div class="heart-img"></div>
+
+    <!-- Ucapan -->
+    <div class="text">
+      <h2>Happy Birthday Ilaaa-ku sayangg 🎉</h2>
+      <p>
+        aku beruntung banget bisa kenal kamu  
+        kamu selalu bikin hari-hari lebih berarti, 
+        kamu juga buat hari-hari aku terasa mudah dijalani,
+        aku selalu do'a-in kamu semogaa apapun yang kamu inginkan tercapai,
+        semoga kamu sehat serta bahagia selalu, semoga kamu selalu di kelilingin hal-hal baik.
+        terima kasih banyak ilaa, udah selalu ngasih kasih sayang, selalu manjain aku walaupun 
+        aku yang lebih tuaa, maaf yaa aku masih banyak salahnyaaa  
+        semoga di ulang tahun kamu kali ini penuh cinta, kebahagiaan, dan keberuntungan.  
+        you’re the best friend anyone could ask for! 💖
+      </p>
+    </div>
+
+    <!-- Tombol Musik -->
+    <button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+    <!-- Musik -->
+    <audio id="bg-music" loop>
+      <source src="ssstik.io_1756305606773.mp3" type="audio/mpeg">
+      Browsermu tidak mendukung audio
+    </audio>
+  </div>
+
+  <script>
+    let isPlaying = false;
+    const music = document.getElementById("bg-music");
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+      } else {
+        music.play();
+        isPlaying = true;
+      }
+    }
+  </script>
+
+</body>
+</html>
